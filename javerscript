@@ -1,0 +1,125 @@
+// script.js
+
+// --- Global Variables and Data ---
+
+const CHILD_PASSCODE = "1234"; // Simple prototype security: replace with real auth later
+
+const localResources = [
+    { id: 1, name: "City Community Food Bank", type: "food", contact: "foodbank@city.org", location: "123 Main St, Zone A" },
+    { id: 2, name: "Free Children's Clinic", type: "health", contact: "clinic@health.gov", location: "45 River Rd, Zone B" },
+    { id: 3, name: "After-School Tutoring Program", type: "education", contact: "tutor@ngo.net", location: "Local School Annex" },
+    { id: 4, name: "Emergency Youth Shelter", type: "shelter", contact: "shelter@aid.org", location: "Confidential Address" },
+    { id: 5, name: "Mobile Nutrition Van Schedule", type: "food", contact: "citymeals@gov.info", location: "Various (Check Map)" },
+];
+
+// --- Initialization and XP Tracking ---
+
+function initializeApp() {
+    // Load XP when the app starts
+    const storedXP = localStorage.getItem('childXP');
+    if (storedXP) {
+        document.getElementById('xp-counter').textContent = `🌟 XP: ${storedXP}`;
+    }
+
+    // Load initial resources for the parent view (they are hidden, but data is ready)
+    displayResources(localResources);
+}
+
+function updateXP(amount) {
+    let currentXP = parseInt(localStorage.getItem('childXP')) || 0;
+    currentXP += amount;
+    localStorage.setItem('childXP', currentXP);
+    document.getElementById('xp-counter').textContent = `🌟 XP: ${currentXP}`;
+    
+    // Update parent progress summary
+    updateParentProgress(currentXP);
+}
+
+// Simulated lesson function
+function loadLesson(subject) {
+    alert(`Starting ${subject.toUpperCase()} lesson. (In a real app, this loads content)`);
+    // Simulate finishing a lesson after a delay
+    setTimeout(() => {
+        updateXP(50); // Give 50 XP for finishing
+        alert(`Great job! You earned 50 XP! Total: ${localStorage.getItem('childXP')}`);
+    }, 1500);
+}
+
+// --- View Switching Logic (Simple Security) ---
+
+function toggleParentView() {
+    const parentView = document.getElementById('parent-view');
+    const childView = document.getElementById('child-view');
+
+    if (parentView.style.display === 'none') {
+        const input = prompt("Enter Passcode to access Resources (Hint: " + CHILD_PASSCODE + "):");
+        if (input === CHILD_PASSCODE) {
+            parentView.style.display = 'block';
+            childView.style.display = 'none';
+        } else {
+            alert("Incorrect Passcode.");
+        }
+    } else {
+        parentView.style.display = 'none';
+        childView.style.display = 'block';
+    }
+}
+
+// --- Parent/Resource View Logic ---
+
+function displayResources(resources) {
+    const list = document.getElementById('resource-list');
+    list.innerHTML = ''; // Clear existing list
+
+    if (resources.length === 0) {
+        list.innerHTML = `<p class="placeholder-text">No resources found matching your criteria. Try adjusting the filter.</p>`;
+        return;
+    }
+
+    resources.forEach(res => {
+        const item = document.createElement('div');
+        item.className = 'resource-item';
+        // Add a class based on type for potential color-coding in CSS
+        item.classList.add(`resource-type-${res.type}`); 
+        item.innerHTML = `
+            <h3>${res.name}</h3>
+            <p><strong>Type:</strong> ${res.type.charAt(0).toUpperCase() + res.type.slice(1)}</p>
+            <p><strong>Location:</strong> ${res.location}</p>
+            <p><strong>Contact:</strong> ${res.contact}</p>
+        `;
+        list.appendChild(item);
+    });
+}
+
+function filterResources() {
+    const searchInput = document.getElementById('resource-search').value.toLowerCase();
+    const filterType = document.getElementById('resource-filter').value;
+
+    const filtered = localResources.filter(res => {
+        const matchesSearch = res.name.toLowerCase().includes(searchInput) || 
+                              res.location.toLowerCase().includes(searchInput);
+        
+        const matchesType = filterType === 'all' || res.type === filterType;
+        
+        return matchesSearch && matchesType;
+    });
+
+    displayResources(filtered);
+}
+
+function updateParentProgress(currentXP) {
+    const summary = document.getElementById('child-progress-summary');
+    let message = `Total XP Earned: ${currentXP}. `;
+    
+    if (currentXP < 100) {
+        message += "Encourage the child to complete more lessons!";
+    } else if (currentXP < 500) {
+        message += "Good start! They are actively learning.";
+    } else {
+        message += "Excellent engagement! They are progressing well.";
+    }
+    summary.textContent = message;
+}
+
+// Start the application when the page is loaded
+initializeApp();

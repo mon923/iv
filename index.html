@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aid & Education App for Children</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1 class="logo"><span>💙</span> EduAid</h1>
+        <button class="view-switch-button" onclick="toggleParentView()">Admin/Resource Access</button>
+    </header>
+
+    <section id="child-view" class="user-interface">
+        <div class="header-info">
+            <h2>Welcome, Future Leader!</h2>
+            <div id="xp-counter" class="xp-display">🌟 XP: 0</div>
+        </div>
+
+        <h3>Your Learning Hub</h3>
+        <div class="subject-grid">
+            <button class="subject-tile math-tile" onclick="loadLesson('math')">
+                <span class="icon">🔢</span>
+                <span class="title">Math Explorer</span>
+            </button>
+            <button class="subject-tile reading-tile" onclick="loadLesson('reading')">
+                <span class="icon">📚</span>
+                <span class="title">Reading Stories</span>
+            </button>
+            <button class="subject-tile science-tile" onclick="loadLesson('science')">
+                <span class="icon">🔬</span>
+                <span class="title">Science Basics</span>
+            </button>
+            <button class="subject-tile arts-tile" onclick="loadLesson('art')">
+                <span class="icon">🎨</span>
+                <span class="title">Creative Arts</span>
+            </button>
+        </div>
+
+        <div class="gamification-area">
+            <h4>My Rewards</h4>
+            <div id="badge-display">
+                <span class="badge locked" title="First Lesson Complete">🔒</span>
+                <span class="badge locked" title="500 XP Achieved">🔒</span>
+            </div>
+            <p class="offline-note">Content saves automatically for offline use!</p>
+        </div>
+    </section>
+
+    <section id="parent-view" class="user-interface" style="display:none;">
+        <h2 class="section-title">Local Aid & Essential Resources</h2>
+        <p class="safe-note">All resources are vetted non-profits and government services.</p>
+
+        <div class="resource-tools">
+            <input type="text" id="resource-search" placeholder="Search for Food, Health, or Shelter..." onkeyup="filterResources()">
+            <select id="resource-filter" onchange="filterResources()">
+                <option value="all">All Types</option>
+                <option value="food">Food/Nutrition</option>
+                <option value="health">Health/Clinic</option>
+                <option value="education">School/Tutoring</option>
+                <option value="shelter">Shelter/Housing</option>
+            </select>
+        </div>
+
+        <div id="resource-list" class="resource-container">
+            <p class="placeholder-text">Loading verified local aid organizations...</p>
+        </div>
+
+        <div class="parent-features">
+            <h3>Child Progress Snapshot</h3>
+            <p id="child-progress-summary">Complete 1 lesson to see the summary.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
